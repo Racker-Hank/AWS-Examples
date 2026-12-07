@@ -4,8 +4,10 @@ echo "== deploy s3 bucket via CFN"
 
 STACK_NAME="cfn-s3-simple"
 
+# --no-execute-changeset: prevent the stack from being executed immediately after creation, allowing for review of changes before applying them
+
 aws cloudformation deploy \
 --template-file template.yaml \
 --no-execute-changeset \
---region us-west-2 \
+--region ap-southeast-1 \
 --stack-name $STACK_NAME

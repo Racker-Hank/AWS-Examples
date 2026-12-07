@@ -1,0 +1,11 @@
+name: s3-simple-sdk
+description: A Python project for AWS S3
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: aws-python

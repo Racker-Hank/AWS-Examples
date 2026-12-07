@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Directory where the files will be created
-DIR="/workspace/AWS-Examples/s3/batch-operations/files"
+# DIR="/workspace/AWS-Examples/s3/batch-operations/files"
+DIR="../tmp/files"
 
 # Create directory if it does not exist
 mkdir -p $DIR

@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Sample CloudFormation template.
+  Creates an S3 bucket with versioning enabled, blocks public access,
+  and outputs the bucket name and ARN.
+
+# ---------- Parameters: values supplied at deploy time ----------
+Parameters:
+  BucketNamePrefix:
+    Type: String
+    Default: my-sample-bucket
+    Description: Prefix for the bucket name (must be globally unique).
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Deployment environment.
+
+# ---------- Conditions: create resources only when true ----------
+Conditions:
+  IsProd: !Equals [!Ref Environment, prod]
+
+# ---------- Resources: the actual AWS resources ----------
+Resources:
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      # Bucket names must be globally unique, so we append the account ID
+      BucketName: !Sub "${BucketNamePrefix}-${Environment}-${AWS::AccountId}"
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: ManagedBy
+          Value: CloudFormation
+
+  # Example of a conditional resource (only created in prod)
+  ProdAccessLogBucket:
+    Type: AWS::S3::Bucket
+    Condition: IsProd
+    Properties:
+      BucketName: !Sub "${BucketNamePrefix}-${Environment}-logs-${AWS::AccountId}"
+
+# ---------- Outputs: values shown after stack creation ----------
+Outputs:
+  BucketName:
+    Description: Name of the created S3 bucket
+    Value: !Ref MyS3Bucket
+    Export:
+      Name: !Sub "${AWS::StackName}-BucketName"
+
+  BucketArn:
+    Description: ARN of the created S3 bucket
+    Value: !GetAtt MyS3Bucket.Arn
+
+  BucketDomainName:
+    Description: Regional domain name of the bucket
+    Value: !GetAtt MyS3Bucket.RegionalDomainName
