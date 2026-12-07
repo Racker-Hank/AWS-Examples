@@ -16,6 +16,8 @@ FILENAME=$2
 
 OBJECT_KEY=$(basename "$FILENAME")
 
+echo "Putting object $OBJECT_KEY into bucket $BUCKET_NAME"
+
 aws s3api put-object \
 --bucket $BUCKET_NAME \
 --body $FILENAME \

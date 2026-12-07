@@ -1,0 +1,22 @@
+{
+  "Objects": [
+    {
+      "Key": "file_1"
+    },
+    {
+      "Key": "files/file_1.txt"
+    },
+    {
+      "Key": "files/file_2.txt"
+    },
+    {
+      "Key": "files/file_3.txt"
+    },
+    {
+      "Key": "files/file_4.txt"
+    },
+    {
+      "Key": "files/file_5.txt"
+    }
+  ]
+}

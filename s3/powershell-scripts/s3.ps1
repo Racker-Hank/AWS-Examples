@@ -1,6 +1,6 @@
 Import-Module AWS.Tools.S3
 
-$region = "us-east-1"
+$region = "ap-southeast-1"
 
 $bucketName = Read-Host -Prompt 'Enter the S3 bucket name'
 
