@@ -1,0 +1,12 @@
+{
+    "Sid": "AllowScheduleDeletionForUser",
+    "Effect": "Allow",
+    "Principal": {
+        "AWS": "arn:aws:iam::089972278094:user/aws-examples"
+    },
+    "Action": [
+        "kms:ScheduleKeyDeletion",
+        "kms:CancelKeyDeletion"
+    ],
+    "Resource": "*"
+}

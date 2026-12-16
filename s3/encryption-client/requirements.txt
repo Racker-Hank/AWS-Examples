@@ -1,0 +1,4 @@
+amazon-s3-encryption-client-python==4.0.0
+boto3>=1.43.6,<2
+cryptography>=48.0.0,<49
+attrs>=26.1.0,<27
