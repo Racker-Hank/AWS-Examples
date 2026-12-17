@@ -16,6 +16,10 @@ Then edit credentials file to change away from default profile
 
 ```sh
 open ~/.aws/credentials 
+
+# Windows
+cat ~/.aws/credentials
+notepad ~/.aws/credentials
 ```
 
 Test who you are:
@@ -52,7 +56,7 @@ aws iam put-user-policy \
 
 ```sh
 aws sts assume-role \
---role-arn arn:aws:iam::982383527471:role/my-sts-fun-stack-StsRole-UBQlCIzagA7n \
+--role-arn arn:aws:iam::089972278094:role/my-sts-fun-stack-StsRole-pV4Th20c6Swl \
 --role-session-name s3-sts-fun \
 --profile sts
 ```
@@ -71,6 +75,6 @@ tear down your cloudformation stack via the AWS Managemnet Console
 
 ```sh
 aws iam delete-user-policy --user-name sts-machine-user --policy-name StsAssumePolicy
-aws iam delete-access-key --access-key-id AKIA6JOU7AYXR3PVODP3 --user-name sts-machine-user
+aws iam delete-access-key --access-key-id AKIARJ4WEANHG6CHFODH --user-name sts-machine-user
 aws iam delete-user --user-name sts-machine-user
 ```
