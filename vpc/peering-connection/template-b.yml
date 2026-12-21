@@ -6,13 +6,13 @@ Parameters:
     Default: t3.micro
   VpcId:
     Type: String
-    Default: vpc-003d449b544f34924
+    Default: vpc-04711bb0ecd5198e8
   ImageId:
     Type: String
-    Default: ami-003c24b59bb839e19
+    Default: ami-0ad23b07af7201b9b
   SubnetId:
     Type: String
-    Default: subnet-0e8c3a92552bc42cb
+    Default: subnet-0a93de7e828c9498a
 Resources:
   MyEC2Instance: 
     Type: AWS::EC2::Instance

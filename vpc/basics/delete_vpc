@@ -38,6 +38,7 @@ fi
 aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
 
 # delete the IGW
+aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
 
 # dissaociate subnet
 

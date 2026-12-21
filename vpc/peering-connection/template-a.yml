@@ -6,13 +6,13 @@ Parameters:
     Default: t3.micro
   VpcId:
     Type: String
-    Default: vpc-0f79090f630e6439b
+    Default: vpc-0a7b3bafc5d3f1b84
   ImageId:
     Type: String
-    Default: ami-003c24b59bb839e19
+    Default: ami-0ad23b07af7201b9b
   SubnetId:
     Type: String
-    Default: subnet-01dbb0df6e753ec6d
+    Default: subnet-0f8c348767018810b
 Resources:
   SSMRole:
     Type: AWS::IAM::Role

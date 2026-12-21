@@ -6,13 +6,13 @@ Parameters:
     Default: t2.micro
   VpcId:
     Type: String
-    Default: vpc-03181823a2da0addd
+    Default: vpc-00cc7b85ae5acbafe
   ImageId:
     Type: String
-    Default: ami-003c24b59bb839e19
+    Default: ami-0ad23b07af7201b9b
   SubnetId:
     Type: String
-    Default: subnet-0584791a9829bc51c
+    Default: subnet-0e170d7489c769107
 Resources:
   SSMRole:
     Type: AWS::IAM::Role
@@ -43,6 +43,7 @@ Resources:
       NetworkInterfaces:
         - DeviceIndex: 0
           SubnetId: !Ref SubnetId
+          # Assign IPv4 address automatically
           AssociatePublicIpAddress: true
           GroupSet:
             - !GetAtt SG.GroupId
