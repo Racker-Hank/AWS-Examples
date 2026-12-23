@@ -3,7 +3,7 @@ Resources:
     # https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-user.html#aws-resource-iam-user-return-values
     Type: AWS::IAM::User
     Properties:
-      #UsernName: 'my-cool-user'
+      UserName: 'my-cool-user'
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
       Policies:

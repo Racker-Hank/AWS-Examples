@@ -23,6 +23,14 @@ aws iam create-policy \
 
 ```sh
 aws iam attach-user-policy \
---policy-arn arn:aws:iam::982383527471:policy/my-fun-policy  \
+--policy-arn arn:aws:iam::089972278094:policy/my-fun-policy  \
 --user-name aws-examples
+```
+
+# Delete a version of a policy
+
+```sh
+aws iam delete-policy-version \
+    --policy-arn arn:aws:iam::089972278094:policy/my-fun-policy \
+    --version-id v2
 ```
