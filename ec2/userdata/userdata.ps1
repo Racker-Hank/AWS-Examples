@@ -7,7 +7,7 @@
 
 # Define download URL for Apache HTTP Server (Update the URL to the latest version)
 # https://www.apachelounge.com/download/
-$downloadUrl = "https://www.apachelounge.com/download/VS17/binaries/httpd-2.4.58-240131-win64-VS17.zip"
+$downloadUrl = "https://www.apachelounge.com/download/VS18/binaries/httpd-2.4.72-261209-Win64-VS18.zip"
 
 # Define where to save the downloaded zip
 $zipPath = "C:\apache.zip"
