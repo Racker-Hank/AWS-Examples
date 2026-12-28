@@ -20,7 +20,7 @@ Parameters:
     Default: mysql
   EngineVersion:
     Type: String
-    Default: 8.0.35
+    Default: 8.4.13
   PubliclyAccessible:
     Type: String
     AllowedValues:

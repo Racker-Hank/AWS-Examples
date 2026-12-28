@@ -20,7 +20,7 @@ Parameters:
     Default: postgres
   EngineVersion:
     Type: String
-    Default: 15.4
+    Default: 18.3
   PubliclyAccessible:
     Type: String
     AllowedValues:

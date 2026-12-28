@@ -1,8 +1,8 @@
 ## Upload File
 
 ```sh
-aws s3 mb s3://appflow-example-13631 --region us-east-1
-aws s3 cp babylon5_ships.csv s3://appflow-example-13631/data-babylon5_ships.csv
+aws s3 mb s3://appflow-example-rh --region ap-southeast-1
+aws s3 cp babylon5_ships.csv s3://appflow-example-rh/input/data-babylon5_ships.csv
 ```
 
 ## Install PSQL

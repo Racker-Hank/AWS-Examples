@@ -1,0 +1,123 @@
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+type Mutation {
+  createMyAppsync(input: CreateMyAppsyncInput!): MyAppsync
+  deleteMyAppsync(input: DeleteMyAppsyncInput!): MyAppsync
+  updateMyAppsync(input: UpdateMyAppsyncInput!): MyAppsync
+}
+
+type MyAppsync {
+  fruit: String
+  level: Int
+  pk: String!
+}
+
+type MyAppsyncConnection {
+  items: [MyAppsync]
+  nextToken: String
+}
+
+type Query {
+  getMyAppsync(pk: String!): MyAppsync
+  listMyAppsyncs(filter: TableMyAppsyncFilterInput, limit: Int, nextToken: String): MyAppsyncConnection
+}
+
+type Subscription {
+  onCreateMyAppsync(fruit: String, level: Int, pk: String): MyAppsync @aws_subscribe(mutations : ["createMyAppsync"])
+  onDeleteMyAppsync(fruit: String, level: Int, pk: String): MyAppsync @aws_subscribe(mutations : ["deleteMyAppsync"])
+  onUpdateMyAppsync(fruit: String, level: Int, pk: String): MyAppsync @aws_subscribe(mutations : ["updateMyAppsync"])
+}
+
+input CreateMyAppsyncInput {
+  fruit: String
+  level: Int
+  pk: String!
+}
+
+input DeleteMyAppsyncInput {
+  pk: String!
+}
+
+input ModelSizeInput {
+  between: [Int]
+  eq: Int
+  ge: Int
+  gt: Int
+  le: Int
+  lt: Int
+  ne: Int
+}
+
+input TableBooleanFilterInput {
+  attributeExists: Boolean
+  eq: Boolean
+  ne: Boolean
+}
+
+input TableFloatFilterInput {
+  attributeExists: Boolean
+  between: [Float]
+  eq: Float
+  ge: Float
+  gt: Float
+  le: Float
+  lt: Float
+  ne: Float
+}
+
+input TableIDFilterInput {
+  attributeExists: Boolean
+  beginsWith: ID
+  between: [ID]
+  contains: ID
+  eq: ID
+  ge: ID
+  gt: ID
+  le: ID
+  lt: ID
+  ne: ID
+  notContains: ID
+  size: ModelSizeInput
+}
+
+input TableIntFilterInput {
+  attributeExists: Boolean
+  between: [Int]
+  eq: Int
+  ge: Int
+  gt: Int
+  le: Int
+  lt: Int
+  ne: Int
+}
+
+input TableMyAppsyncFilterInput {
+  fruit: TableStringFilterInput
+  level: TableIntFilterInput
+  pk: TableStringFilterInput
+}
+
+input TableStringFilterInput {
+  attributeExists: Boolean
+  beginsWith: String
+  between: [String]
+  contains: String
+  eq: String
+  ge: String
+  gt: String
+  le: String
+  lt: String
+  ne: String
+  notContains: String
+  size: ModelSizeInput
+}
+
+input UpdateMyAppsyncInput {
+  fruit: String
+  level: Int
+  pk: String!
+}
